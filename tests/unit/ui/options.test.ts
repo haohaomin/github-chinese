@@ -3,7 +3,7 @@ import { nextTick } from 'vue'
 import { fakeBrowser } from 'wxt/testing/fake-browser'
 import { clearToasts } from '../../../src/components/toast'
 import { EXPORT_FILE_NAME } from '../../../src/shared/custom-entries'
-import { REPOSITORY_URL } from '../../../src/shared/extension'
+import { FEEDBACK_URL, REPOSITORY_URL } from '../../../src/shared/extension'
 import { customEntriesItem, getCustomEntries, getSettings, settingsItem, updateSettings } from '../../../src/shared/settings'
 import '../../../src/entrypoints/options/options.css'
 import { deleteSelected, mockVersion, seedChineseUi, settle, ZH_SETTINGS } from './helpers'
@@ -294,6 +294,31 @@ describe.skipIf(!App)('设置页组件', () => {
       expect(link.attributes('target')).toBe('_blank')
       expect(link.attributes('rel')).toBe('noreferrer')
       expect(link.text()).toBe(REPOSITORY_URL.replace('https://', ''))
+    })
+
+    it('顶部反馈按钮右侧的打赏作者按钮打开含收款码的弹窗', async () => {
+      const showModal = vi.spyOn(HTMLDialogElement.prototype, 'showModal')
+      const wrapper = await render()
+      const feedback = wrapper.get('[data-test="feedback"]')
+      const donateButton = wrapper.get('[data-test="donate-author"]')
+      expect(feedback.attributes('href')).toBe(FEEDBACK_URL)
+      expect(feedback.element.nextElementSibling).toBe(donateButton.element)
+      expect(donateButton.text()).toBe('打赏作者')
+
+      const dialog = wrapper.get('[data-test="donate-dialog"]')
+      expect((dialog.element as HTMLDialogElement).open).toBe(false)
+      await donateButton.trigger('click')
+      await settle()
+      expect(showModal).toHaveBeenCalledOnce()
+      expect((dialog.element as HTMLDialogElement).open).toBe(true)
+      expect(dialog.get('h3').text()).toBe('打赏作者')
+      const image = dialog.get('[data-test="donate-image"]')
+      expect(image.attributes('src')).toContain('pay.png')
+      expect(image.attributes('alt')).toBe('打赏二维码')
+
+      await dialog.get('[data-test="donate-close"]').trigger('click')
+      await settle()
+      expect((dialog.element as HTMLDialogElement).open).toBe(false)
     })
 
     it.each([

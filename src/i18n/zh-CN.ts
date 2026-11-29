@@ -294,6 +294,10 @@ const zhCN = {
 
   about: '关于',
   githubRepository: 'GitHub',
+  donateAuthor: '打赏作者',
+  donateTitle: '打赏作者',
+  donateMessage: '感谢你支持 GitHub 中文化，请扫描下方二维码打赏作者。',
+  donateImageAlt: '打赏二维码',
 
   badgeOff: '关'
 }

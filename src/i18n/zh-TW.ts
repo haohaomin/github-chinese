@@ -296,6 +296,10 @@ export default {
 
   about: '關於',
   githubRepository: 'GitHub',
+  donateAuthor: '打賞作者',
+  donateTitle: '打賞作者',
+  donateMessage: '感謝你支持 GitHub 中文化，請掃描下方 QR Code 打賞作者。',
+  donateImageAlt: '打賞 QR Code',
 
   badgeOff: '關'
 } satisfies Messages

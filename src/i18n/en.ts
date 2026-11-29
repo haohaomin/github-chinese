@@ -296,6 +296,10 @@ export default {
 
   about: 'About',
   githubRepository: 'GitHub repository',
+  donateAuthor: 'Donate to the author',
+  donateTitle: 'Donate to the author',
+  donateMessage: 'Thank you for supporting GitHub Chinese. Scan the QR code below to donate.',
+  donateImageAlt: 'Donation QR code',
 
   badgeOff: 'OFF'
 } satisfies Messages

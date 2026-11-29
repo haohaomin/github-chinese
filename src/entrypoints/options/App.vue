@@ -18,6 +18,7 @@
         <UiButton size="sm" :href="FEEDBACK_URL" target="_blank" rel="noopener noreferrer" data-test="feedback">
           {{ t('feedback') }}
         </UiButton>
+        <UiButton size="sm" data-test="donate-author" @click="donateOpen = true">{{ t('donateAuthor') }}</UiButton>
       </div>
     </header>
 
@@ -70,6 +71,7 @@
 
     <UiBackToTop page :label="t('backToTop')" />
     <ToastHost />
+    <DonateDialog v-model:open="donateOpen" />
   </div>
 </template>
 
@@ -83,6 +85,7 @@
   import { useI18n, useUiPreferencesSync } from '../../components/ui-preferences'
   import UpdateBadge from '../../components/UpdateBadge.vue'
   import UpdateCheckButton from '../../components/UpdateCheckButton.vue'
+  import DonateDialog from '../../components/DonateDialog.vue'
   import { provideUpdateCheck } from '../../components/useUpdateCheck'
   import type { MessageKey } from '../../i18n'
   import { CONTRIBUTE_DICTIONARY_URL, FEEDBACK_URL, getExtensionVersion, REPOSITORY_URL } from '../../shared/extension'
@@ -144,6 +147,7 @@
   provideUpdateCheck()
   const { t } = useI18n()
   const version = getExtensionVersion()
+  const donateOpen = ref(false)
   const { exportScope, importScope } = useBackup()
   const labelled = (defs: readonly TabDef[]): UiTab[] => defs.map(({ value, label }) => ({ value, label: t(label) }))
   const tab = ref('translation')

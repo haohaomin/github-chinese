@@ -2878,7 +2878,7 @@ describe('pulls 行内句', () => {
       interacted,
       created
     ])
-    expect([...document.querySelectorAll('relative-time')].map(node => node.textContent)).toEqual(['Nov 26, 2026', 'Nov 26, 2026'])
+    expect([...document.querySelectorAll('relative-time')].map(node => node.textContent)).toEqual(['2026年11月26日', '2026年11月26日'])
     translator.stop()
     translator = undefined
     expect(document.body.innerHTML).toBe(original)
